@@ -1,0 +1,14 @@
+{
+  "name": "hissiyad-dize",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:hissiyad/hissiyad-dize",
+  "description": "Türkçe şiirler için kıta, dize ve yaklaşık hece çözümlemesi",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo/build.js"
+  }
+}

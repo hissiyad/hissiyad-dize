@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dize · Hissiyad</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#302820;--muted:#756655;--paper:#fffcf6;--line:#ded5c6;--rust:#8b442e;--green:#25473e}
+body{margin:0;background:#f5f1e9;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1080px,92vw);margin:0 auto;padding:clamp(14px,4vh,44px) 0 32px}
+header,footer,.bar,.controls,.toggles{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.logo{font:27px Georgia,serif;letter-spacing:.12em;color:var(--rust)}
+.private{color:var(--green);font-size:13px;display:flex;gap:7px;align-items:center}
+svg{flex:none}
+.hero{display:flex;align-items:center;justify-content:space-between;margin:clamp(22px,5vh,60px) 0 28px;gap:22px}
+h1{font:normal clamp(48px,6vw,76px)/1 Georgia,serif;margin:0 0 10px;letter-spacing:-.045em}
+.hero p{color:var(--muted);font-size:16px;margin:0;max-width:42em}
+.book{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 12px 32px #634b2810;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+section{min-width:0;padding:14px clamp(18px,2.7vw,36px) 18px;display:flex;flex-direction:column;gap:12px}
+section+section{border-left:1px solid var(--line);background:linear-gradient(90deg,#61401306,transparent 20px),#faf6ed}
+.bar{border-bottom:1px solid var(--line);padding-bottom:12px;min-height:57px;gap:6px}
+h2{font:normal 23px Georgia,serif;margin:0}
+button,label{cursor:pointer;font:500 14px system-ui,sans-serif}
+button{border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 15px;min-height:42px}
+button:disabled{opacity:.45;cursor:default}
+button:enabled:hover{border-color:var(--rust);color:var(--rust);background:#f2e8d9}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:enabled:hover{background:#19382e;color:white}
+button.quiet{border:0;color:var(--rust);padding:6px 9px;margin-right:-7px}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+textarea{display:block;width:100%;resize:vertical;min-height:240px;flex:1;background:transparent;color:inherit;border:0;padding:8px 0;font:18px/1.84 Georgia,serif;tab-size:3}
+textarea::placeholder{color:var(--muted)}
+#source{font:15px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#preview{font:21px/1.58 Georgia,serif;min-height:240px;padding:8px 0;overflow:auto;max-height:62vh;flex:1;tab-size:3}
+#preview p{margin:0 0 1.58em}
+#preview p:last-child{margin-bottom:0}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.line span{min-width:0}
+.line small{color:var(--rust);font:14px ui-monospace,monospace}
+.toggles label{display:flex;gap:6px;align-items:center;min-height:42px;color:var(--muted)}
+input{accent-color:var(--green);margin:0;width:16px;height:16px}
+.controls{border-top:1px solid var(--line);padding-top:14px;min-height:57px;color:var(--muted);font-size:14px}
+footer{font-size:13px;color:var(--muted);margin-top:14px;gap:5px}
+#status{color:var(--green);font-weight:600}
+@media(max-width:760px){
+  .book{grid-template-columns:1fr}
+  section+section{border:0;border-top:1px solid var(--line)}
+  .hero svg{display:none}
+  .hero{margin:22px 0}
+  .hero p{font-size:15px}
+  textarea{font-size:17px;line-height:1.6;height:230px;min-height:195px;flex:none}
+  #preview{font-size:19px;min-height:150px}
+  .logo{font-size:23px}
+  .private{font-size:12px}
+  .bar{min-height:46px;padding-bottom:8px}
+  .toggles{gap:10px}
+  section{padding-top:8px;gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="logo">hissiyad</span>
+  <span class="private"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v2"/></svg>Metnin cihazında kalır</span>
+</header>
+<div class="hero">
+  <div><h1>Dize</h1><p>Şiirini yaz, kıtaların sayfada nasıl durduğunu ve her dizenin hece sayısını gör.</p></div>
+  <svg aria-hidden="true" width="215" height="86" viewBox="0 0 215 86" fill="none" stroke-linecap="round">
+    <circle cx="137" cy="35" r="24" fill="#c46d46" opacity=".85"/>
+    <g stroke="#6e6852" stroke-width="1.25">
+      <path d="M4 63Q45 31 90 55T184 48L211 44M20 67Q47 58 85 65T186 62M67 75Q120 72 137 76L157 75M148 57l47-3M40 56l17-1"/>
+      <path d="M59 24q9 1 12 7 1-6 10-10M85 13q5 0 7 4 2-4 7-5M84 34q6 0 8 4 1-4 6-6"/>
+    </g>
+  </svg>
+</div>
+<div class="book">
+  <section aria-labelledby="title">
+    <div class="bar"><h2 id="title"><label for="poem" style="font:inherit">Şiirin</label></h2><button id="reset" class="quiet">Temizle</button></div>
+    <textarea id="poem" placeholder="İlk dizen…" spellcheck="false" autocomplete="off" rows="8">İskelede son vapur
+  usulca çözer ipini.
+Bir martı havalanır.
+
+Sen kıyıda kalırsın,
+  ben cebimde götürürüm
+o küçük iskeleyi.</textarea>
+    <div class="controls"><output id="summary" for="poem"></output><button id="save">Metni indir</button></div>
+  </section>
+  <section aria-labelledby="result">
+    <div class="bar"><h2 id="result">Önizleme</h2>
+      <div class="toggles"><label><input type="checkbox" id="counts" checked>Hece</label><label><input type="checkbox" id="view">HTML</label></div>
+    </div>
+    <div id="preview"></div>
+    <textarea id="source" spellcheck="false" aria-label="HTML çıktısı" rows="8" readonly hidden></textarea>
+    <div class="controls"><span id="status" role="status"></span><button id="copy" class="primary">HTML’yi kopyala</button></div>
+  </section>
+</div>
+<footer><span id="note"></span><span>Kıtalar arasında bir satır boşluk bırak.</span></footer>
+<noscript>Önizleme için tarayıcında JavaScript’i etkinleştir.</noscript>
+</main>
+<!-- scripts -->
+</body>
+</html>
